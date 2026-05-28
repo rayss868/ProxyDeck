@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ProxyDeck</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --success: #10b981;
+      --success-bg: #d1fae5;
+      --bg-main: #f3f4f6;
+      --bg-card: #ffffff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-light: #e0e7ff;
+      --danger: #f43f5e;
+      --danger-hover: #e11d48;
+      --success: #10b981;
+      --success-bg: #d1fae5;
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+    }
+
+    body {
+      width: 380px;
+      height: 560px;
+      margin: 0;
+      padding: 20px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .status-badge {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #e5e7eb;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+
+    .status-badge.connected {
+      background-color: var(--success-bg);
+      color: var(--success);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.3s ease;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .proxy-info {
+      margin-bottom: 20px;
+      background: var(--bg-main);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .proxy-info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .proxy-info-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .proxy-info-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .proxy-info-value {
+      font-weight: 600;
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 16px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      gap: 8px;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: white;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, var(--danger), var(--danger-hover));
+      color: white;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      box-shadow: 0 6px 16px rgba(244, 63, 94, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--bg-main);
+      border-color: #cbd5e1;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .recent-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 180px;
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+
+    .recent-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .recent-list::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 4px;
+    }
+
+    .recent-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      transition: background-color 0.2s;
+    }
+
+    .recent-item:hover {
+      background-color: #f9fafb;
+      border-radius: 6px;
+      padding-left: 8px;
+      padding-right: 8px;
+      margin-left: -8px;
+      margin-right: -8px;
+    }
+
+    .recent-item:last-child {
+      border-bottom: none;
+    }
+
+    .recent-proxy {
+      font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+      color: var(--text-main);
+      font-weight: 500;
+      flex: 1;
+      margin-left: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 12px;
+      width: auto;
+      border-radius: 6px;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      box-shadow: none;
+    }
+    
+    .btn-small:hover {
+      background-color: var(--primary-light);
+      border-color: var(--primary-light);
+      color: var(--primary-hover);
+    }
+
+    .checkbox-rotate {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #d1d5db;
+      border-radius: 4px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .checkbox-rotate:checked {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .checkbox-rotate:checked::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 4px;
+      height: 8px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .country-group {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-card);
+      overflow: hidden;
+    }
+    .country-group:last-child {
+      border-bottom: none;
+    }
+
+    .country-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background-color: var(--bg-card);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      user-select: none;
+      transition: background-color 0.2s;
+    }
+
+    .country-header:hover {
+      background-color: #f8fafc;
+    }
+    
+    .country-header.expanded {
+      border-bottom: 1px solid var(--border);
+      background-color: #f8fafc;
+    }
+
+    .country-proxies {
+      display: none;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      background-color: var(--bg-card);
+    }
+
+    .country-proxies.expanded {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <img src="../../icons/icon48.png" alt="Logo">
+      ProxyDeck
+    </div>
+    <div id="statusBadge" class="status-badge">Disconnected</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Active Connection</div>
+    <div class="proxy-info">
+      <div class="proxy-info-row">
+        <span class="proxy-info-label">Proxy</span>
+        <span id="activeProxy" class="proxy-info-value">-</span>
+      </div>
+      <div class="proxy-info-row">
+        <span class="proxy-info-label">Protocol</span>
+        <span id="activeProtocol" class="proxy-info-value">-</span>
+      </div>
+      <div class="proxy-info-row">
+        <span class="proxy-info-label">Exit IP</span>
+        <span id="activeIp" class="proxy-info-value">-</span>
+      </div>
+    </div>
+    <button id="disconnectBtn" class="btn btn-danger" style="display: none;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path><line x1="12" y1="2" x2="12" y2="12"></line></svg>
+      Disconnect
+    </button>
+    <button id="connectBtn" class="btn btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path><line x1="12" y1="2" x2="12" y2="12"></line></svg>
+      Connect
+    </button>
+  </div>
+
+  <div class="quick-actions">
+    <button id="openDashboardBtn" class="btn btn-outline">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      Dashboard
+    </button>
+    <button id="toggleRotationBtn" class="btn btn-outline">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+      Start Rotation
+    </button>
+  </div>
+
+  <div class="card" style="margin-top: 20px; flex: 1; display: flex; flex-direction: column; padding-bottom: 8px;">
+    <div class="card-title" id="liveProxiesHeader" style="cursor: pointer; margin-bottom: 12px; user-select: none;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span>Live Proxies</span>
+        <span id="liveCountBadge" style="background: var(--success-bg); color: var(--success); padding: 2px 6px; border-radius: 10px; font-size: 10px;">0</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <svg id="collapseIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s;"><polyline points="18 15 12 9 6 15"></polyline></svg>
+      </div>
+    </div>
+    <div id="liveProxiesContent" style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
+      <div style="position: relative; margin-bottom: 12px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="proxySearch" placeholder="Search IP, Port, or Country..." style="width: 100%; padding: 8px 12px 8px 32px; border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 13px; outline: none; box-sizing: border-box; font-family: 'Inter', sans-serif; transition: all 0.2s ease; box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.02);">
+      </div>
+      <ul id="recentList" class="recent-list" style="flex: 1; margin-bottom: 8px; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;">
+        <li class="recent-item">
+          <span class="recent-proxy" style="color: var(--text-muted); font-family: 'Inter', sans-serif;">No live proxies found.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

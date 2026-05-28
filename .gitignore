@@ -1,1 +1,3 @@
 node_modules/
+.memory/
+generate_icons.js
